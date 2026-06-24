@@ -1,22 +1,18 @@
 import { useFonts } from 'expo-font';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 
-import { useColorScheme } from '@/components/useColorScheme';
-
 export {
-  // Catch any errors thrown by the Layout component.
   ErrorBoundary,
 } from 'expo-router';
 
 export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
-  initialRouteName: '(tabs)',
+  initialRouteName: 'index',
 };
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -24,7 +20,6 @@ export default function RootLayout() {
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
   });
 
-  // Expo Router uses Error Boundaries to catch errors in the navigation tree.
   useEffect(() => {
     if (error) throw error;
   }, [error]);
@@ -43,14 +38,20 @@ export default function RootLayout() {
 }
 
 function RootLayoutNav() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#1A1A1A' } }}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="group-setup" />
+        <Stack.Screen name="preferences" />
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="venue/[id]" options={{ presentation: 'card' }} />
+        <Stack.Screen name="games/roulette" options={{ presentation: 'card' }} />
+        <Stack.Screen name="games/golf" options={{ presentation: 'card' }} />
+        <Stack.Screen name="games/pairing" options={{ presentation: 'card' }} />
+        <Stack.Screen name="games/trivia" options={{ presentation: 'card' }} />
+        <Stack.Screen name="summary" options={{ presentation: 'card' }} />
       </Stack>
-    </ThemeProvider>
+    </GestureHandlerRootView>
   );
 }
